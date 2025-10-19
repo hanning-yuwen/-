@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>林玉宸_yu</title>
+ 
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <!-- 配置Tailwind自定义颜色和字体 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1e40af', // 深蓝色作为主色调
+                        secondary: '#60a5fa', // 浅蓝色作为辅助色
+                        accent: '#f97316', // 橙色作为强调色
+                        dark: '#111827',
+                        light: '#f8fafc'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        display: ['Montserrat', 'sans-serif']
+                    },
+                }
+            }
+        }
+    </script>
+    <!-- 自定义工具类 -->
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .text-shadow {
+                text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            }
+            .transition-custom {
+                transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            }
+        }
+    </style>
+    <!-- 音频背景 -->
+    <audio id="background-music" loop>        
+        <source src="松下優也 - Mr_'Broken Heart'.ogg" type="audio/ogg">
+    </audio>
+    
+    <!-- 全局样式 -->
+    <style>
+        /* 导入Google字体 */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@500;600;700&display=swap');
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+        }
+        
+        /* 自定义动画 */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .animate-fade-in-up {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+        
+        /* 滚动条样式 */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: #94a3b8;
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: #64748b;
+        }
+        
+        /* 音频播放器样式 */
+        #background-music {
+            position: fixed;
+            bottom: 0;
+            right: 0;
+            width: 200px;
+            z-index: 1000;
+        }
+        
+        /* 雪花动画 */
+        .snowflake {
+            position: fixed;
+            background: rgb(244, 242, 242);
+            border-radius: 100%;
+            pointer-events: none;
+            opacity: 1;
+            top: -10px;
+            z-index: 100;
+            animation: falling linear forwards;
+        }
+        
+        @keyframes falling {
+            to {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+        
+        /* 破镜重圆动画 */
+        .mirror-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            overflow: hidden;
+        }
+        
+        .mirror-piece {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background-image: url('微信图片_20251014105935_28_71.jpg');
+            background-size: cover;
+            background-position: center;
+            border-radius: 8px;
+            opacity: 0;
+        }
+        
+        .mirror-piece-1 {
+            clip-path: polygon(0 0, 50% 0, 50% 50%, 0 50%);
+            animation: mirrorComeTogether 2s ease forwards;
+            transform: translate(-200px, -200px) rotate(-30deg);
+        }
+        
+        .mirror-piece-2 {
+            clip-path: polygon(50% 0, 100% 0, 100% 50%, 50% 50%);
+            animation: mirrorComeTogether 2s ease forwards 0.2s;
+            transform: translate(200px, -200px) rotate(30deg);
+        }
+        
+        .mirror-piece-3 {
+            clip-path: polygon(0 50%, 50% 50%, 50% 100%, 0 100%);
+            animation: mirrorComeTogether 2s ease forwards 0.4s;
+            transform: translate(-200px, 200px) rotate(-30deg);
+        }
+        
+        .mirror-piece-4 {
+            clip-path: polygon(50% 50%, 100% 50%, 100% 100%, 50% 100%);
+            animation: mirrorComeTogether 2s ease forwards 0.6s;
+            transform: translate(200px, 200px) rotate(30deg);
+        }
+        
+        @keyframes mirrorComeTogether {
+            0% {
+                opacity: 0;
+            }
+            50% {
+                opacity: 1;
+            }
+            100% {
+                opacity: 1;
+                transform: translate(0, 0) rotate(0deg);
+            }
+        }
+        
+        @keyframes fadeOut {
+            0% {
+                opacity: 1;
+            }
+            100% {
+                opacity: 0;
+                visibility: hidden;
+            }
+        }
+        
+        .fade-out {
+            animation: fadeOut 1s ease forwards 3s;
+        }
+        
+        .content-hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+        
+        @keyframes fadeInContent {
+            0% {
+                opacity: 0;
+            }
+            100% {
+                opacity: 1;
+                visibility: visible;
+            }
+        }
+        
+        .content-visible {
+            animation: fadeInContent 1s ease forwards 3.5s;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-dark">
+    <!-- 导航栏 -->
+    <header id="navbar" class="fixed w-full top-0 z-50 transition-all duration-300 bg-transparent">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="#home" class="text-2xl font-display font-bold text-white text-shadow">林玉宸</a>
+            
+            <!-- 桌面导航 -->
+            <nav class="hidden md:flex space-x-8">
+                <a href="#home" class="text-white hover:text-secondary transition-custom">首页</a>
+                <a href="#about" class="text-white hover:text-secondary transition-custom">关于我</a>
+                <a href="#education" class="text-white hover:text-secondary transition-custom">教育背景</a>
+                <a href="#projects" class="text-white hover:text-secondary transition-custom">项目经验</a>
+                <a href="#campus" class="text-white hover:text-secondary transition-custom">校园经历</a>
+                <a href="#contact" class="text-white hover:text-secondary transition-custom">联系方式</a>
+                <a href="#support" class="text-accent hover:text-white transition-custom font-medium">支持作者</a>
+            </nav>
+            
+            <!-- 移动端菜单按钮 -->
+            <button id="menu-toggle" class="md:hidden text-white text-2xl">
+                <i class="fa fa-bars"></i>
+            </button>
+        </div>
+        
+        <!-- 移动端导航菜单 -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white shadow-lg absolute w-full">
+            <div class="container mx-auto px-4 py-4 flex flex-col space-y-4">
+                <a href="#home" class="text-primary hover:text-accent transition-custom py-2">首页</a>
+                <a href="#about" class="text-primary hover:text-accent transition-custom py-2">关于我</a>
+                <a href="#education" class="text-primary hover:text-accent transition-custom py-2">教育背景</a>
+                <a href="#projects" class="text-primary hover:text-accent transition-custom py-2">项目经验</a>
+                <a href="#campus" class="text-primary hover:text-accent transition-custom py-2">校园经历</a>
+                <a href="#contact" class="text-primary hover:text-accent transition-custom py-2">联系方式</a>
+                <a href="#support" class="text-accent hover:text-primary transition-custom py-2 font-medium">支持作者</a>
+            </div>
+        </div>
+    </header>
+    
+    <!-- 破镜重圆入场动画 -->
+    <div id="mirror-animation" class="mirror-container">
+        <div class="mirror-piece mirror-piece-1"></div>
+        <div class="mirror-piece mirror-piece-2"></div>
+        <div class="mirror-piece mirror-piece-3"></div>
+        <div class="mirror-piece mirror-piece-4"></div>
+    </div>
+
+    <!-- 英雄区 -->
+    <section id="home" class="relative min-h-screen flex items-center justify-center bg-gradient-to-br from-primary to-primary/80 text-white overflow-hidden content-hidden">
+        <!-- 背景装饰 -->
+        <div class="absolute inset-0 overflow-hidden">
+            <div class="absolute -top-20 -right-20 w-96 h-96 bg-white/10 rounded-full filter blur-3xl"></div>
+            <div class="absolute -bottom-20 -left-20 w-96 h-96 bg-white/10 rounded-full filter blur-3xl"></div>
+        </div>
+        
+        <div class="container mx-auto px-4 z-10 text-center">
+            <div class="animate-fade-in-up" style="animation-delay: 0.2s;">
+                <img src="微信图片_20251014105935_28_71.jpg" alt="林玉宸" class="w-48 h-48 mx-auto rounded-full border-4 border-white/30 object-cover shadow-xl mb-6">
+            </div>
+            <h1 class="text-[clamp(2.5rem,5vw,4rem)] font-display font-bold mb-4 animate-fade-in-up" style="animation-delay: 0.4s;">林玉宸</h1>
+            <p class="text-[clamp(1.2rem,2vw,1.5rem)] text-white/90 mb-8 max-w-2xl mx-auto animate-fade-in-up" style="animation-delay: 0.6s;">西安理工大学计算机科学与技术专业本科生</p>
+            <blockquote class="text-[clamp(1rem,2vw,1.2rem)] italic text-white/95 mb-8 max-w-2xl mx-auto animate-fade-in-up border-l-4 border-accent pl-4" style="animation-delay: 0.7s;">世上一切的不利因素皆是当事人的能力不足</blockquote>
+            <div class="flex flex-wrap justify-center gap-4 animate-fade-in-up" style="animation-delay: 0.8s;">
+                <a href="#contact" class="px-6 py-3 bg-accent hover:bg-accent/90 text-white font-medium rounded-lg shadow-lg hover:shadow-xl transition-custom flex items-center gap-2">
+                    <i class="fa fa-envelope"></i>
+                    联系我
+                </a>
+                <a href="#projects" class="px-6 py-3 bg-white/20 hover:bg-white/30 backdrop-blur-sm text-white font-medium rounded-lg shadow-lg hover:shadow-xl transition-custom flex items-center gap-2">
+                    <i class="fa fa-folder-open"></i>
+                    查看项目
+                </a>
+            </div>
+        </div>
+        
+        <!-- 下滚指示器 -->
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <a href="#about" class="text-white/80 hover:text-white transition-custom">
+                <i class="fa fa-chevron-down text-2xl"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- 关于我 -->
+    <section id="about" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(2rem,4vw,3rem)] font-display font-bold text-primary mb-4">关于我</h2>
+                <div class="w-24 h-1 bg-accent mx-auto rounded-full"></div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                <div class="about-content">
+                    <div class="bg-light rounded-2xl p-8 shadow-lg hover:shadow-xl transition-custom">
+                        <h3 class="text-2xl font-semibold text-primary mb-6">个人简介</h3>
+                        <ul class="space-y-4">
+                            <li class="flex items-start gap-4">
+                                <div class="bg-primary/10 p-2 rounded-full text-primary mt-1">
+                                    <i class="fa fa-user"></i>
+                                </div>
+                                <div>
+                                    <p class="text-gray-700 font-medium">姓名</p>
+                                    <p class="text-gray-900">林玉宸</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-4">
+                                <div class="bg-primary/10 p-2 rounded-full text-primary mt-1">
+                                    <i class="fa fa-calendar"></i>
+                                </div>
+                                <div>
+                                    <p class="text-gray-700 font-medium">年龄</p>
+                                    <p class="text-gray-900">20岁</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-4">
+                                <div class="bg-primary/10 p-2 rounded-full text-primary mt-1">
+                                    <i class="fa fa-phone"></i>
+                                </div>
+                                <div>
+                                    <p class="text-gray-700 font-medium">联系电话</p>
+                                    <p class="text-gray-900">19559899611</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-4">
+                                <div class="bg-primary/10 p-2 rounded-full text-primary mt-1">
+                                    <i class="fa fa-envelope"></i>
+                                </div>
+                                <div>
+                                    <p class="text-gray-700 font-medium">邮箱</p>
+                                    <p class="text-gray-900">1251401244@qq.com</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="about-skills">
+                    <div class="bg-light rounded-2xl p-8 shadow-lg hover:shadow-xl transition-custom">
+                        <h3 class="text-2xl font-semibold text-primary mb-6">自我评价</h3>
+                        <p class="text-gray-700 leading-relaxed mb-6">
+                            我是一个极具毅力的人，在校期间坚持健身，养成了良好的运动习惯，这让我能以充沛的精力和积极的状态应对各种挑战。也让我深谙为了目标持续奋斗、不断超越自我的道理。
+                        </p>
+                        <p class="text-gray-700 leading-relaxed mb-6">
+                            我还是个乐观豁达的人，生活中即便被一次次"击倒"，我也能靠自己一次次重新"爬起来"，迎接新的机遇与挑战。并且，我对自身有较高的要求，为了追求心中对完美的期许，会始终保持学习的热情，不断汲取新知识，以更好地适应不同的场景与需求。
+                        </p>
+                        <p class="text-gray-700 leading-relaxed">
+                            通过我参加的各项活动我深知沟通的重要性，这让我在工作中能更好地与他人互动，高效推进各项事务。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 教育背景 -->
+    <section id="education" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(2rem,4vw,3rem)] font-display font-bold text-primary mb-4">教育背景</h2>
+                <div class="w-24 h-1 bg-accent mx-auto rounded-full"></div>
+            </div>
+            
+            <div class="max-w-4xl mx-auto">
+                <!-- 时间线 -->
+                <div class="relative">
+                    <!-- 竖线 -->
+                    <div class="absolute left-0 md:left-1/2 h-full w-1 bg-primary/20 transform md:-translate-x-1/2"></div>
+                    
+                    <!-- 教育经历卡片 -->
+                    <div class="relative z-10 mb-12">
+                        <div class="flex flex-col md:flex-row items-center">
+                            <!-- 左侧日期 -->
+                            <div class="md:w-1/2 mb-6 md:mb-0 md:pr-12 md:text-right">
+                                <span class="inline-block bg-primary text-white px-4 py-1 rounded-full text-sm font-medium">2024-09 ~ 至今</span>
+                            </div>
+                            
+                            <!-- 中间圆点 -->
+                            <div class="absolute left-0 md:left-1/2 w-6 h-6 bg-primary rounded-full transform -translate-x-1/2 border-4 border-white shadow-lg"></div>
+                            
+                            <!-- 右侧内容 -->
+                            <div class="md:w-1/2 md:pl-12">
+                                <div class="bg-white rounded-xl p-6 shadow-lg hover:shadow-xl transition-custom">
+                                    <h3 class="text-xl font-semibold text-primary mb-2">西安理工大学</h3>
+                                    <p class="text-gray-600 mb-4">计算机科学与技术（本科）</p>
+                                    <ul class="space-y-3">
+                                        <li class="flex items-start gap-2">
+                                            <i class="fa fa-star text-accent mt-1"></i>
+                                            <span>GPA 3.76</span>
+                                        </li>
+                                        <li class="flex items-start gap-2">
+                                            <i class="fa fa-book text-accent mt-1"></i>
+                                            <span>主修课程：C语言，面向对象编程，数据结构，python，高等数学，线性代数，离散数学等</span>
+                                        </li>
+                                        <li class="flex items-start gap-2">
+                                            <i class="fa fa-code text-accent mt-1"></i>
+                                            <span>洛谷 id：nch_yuwen</span>
+                                        </li>
+                                        <li class="flex items-start gap-2">
+                                            <i class="fa fa-language text-accent mt-1"></i>
+                                            <span>通过英语四级（学校第一批）</span>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 项目经验 -->
+    <section id="projects" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(2rem,4vw,3rem)] font-display font-bold text-primary mb-4">项目经验</h2>
+                <div class="w-24 h-1 bg-accent mx-auto rounded-full"></div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-6xl mx-auto">
+                <!-- 项目卡片1 -->
+                <div class="bg-light rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-custom group">
+                    <div class="h-48 bg-gradient-to-br from-primary to-secondary relative overflow-hidden">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <i class="fa fa-trophy text-6xl text-white/80 group-hover:scale-110 transition-transform duration-300"></i>
+                        </div>
+                        <div class="absolute inset-0 bg-primary/30 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    </div>
+                    <div class="p-8">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="text-xl font-semibold text-primary">游戏比赛策划</h3>
+                            <span class="bg-accent/10 text-accent px-3 py-1 rounded-full text-sm font-medium">组长</span>
+                        </div>
+                        <p class="text-gray-700 leading-relaxed mb-6">\                            带领大家细致草拟策划案，涵盖比赛流程设计，像初赛、复赛、决赛的赛制安排；规则制定，包括游戏操作规范、计分标准等；还有场地、设备、宣传推广等各方面的规划。
+                        </p>
+                        <p class="text-gray-700 leading-relaxed">\                            在策划完善过程中，与组员保持实时、高效沟通，及时收集大家的想法与建议，对策划案进行多次优化调整。后续，全程负责比赛的组织执行，协调各方资源，确保比赛按照策划顺利推进，最终成功举办了一场秩序井然、参与度高的游戏比赛。
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- 项目卡片2 -->
+                <div class="bg-light rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-custom group">
+                    <div class="h-48 bg-gradient-to-br from-secondary to-primary relative overflow-hidden">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <i class="fa fa-gamepad text-6xl text-white/80 group-hover:scale-110 transition-transform duration-300"></i>
+                        </div>
+                        <div class="absolute inset-0 bg-primary/30 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    </div>
+                    <div class="p-8">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="text-xl font-semibold text-primary">Unity开发</h3>
+                            <span class="bg-accent/10 text-accent px-3 py-1 rounded-full text-sm font-medium">独立开发者</span>
+                        </div>
+                        <p class="text-gray-700 leading-relaxed mb-6">\                            基于Unity平台，独立开展游戏开发工作。从场景搭建入手，利用Unity的场景编辑工具，精心构建出具有丰富细节与合理布局的游戏场景。
+                        </p>
+                        <p class="text-gray-700 leading-relaxed mb-6">\                            在人物控制方面，通过编写脚本，实现了人物的键鼠精准控制，让玩家能流畅地操控角色进行移动、转向以及射击等操作。针对敌人受击效果，设计并实现了多样化特效，如红色粒子的扩散，增强游戏的打击感与视觉表现力。
+                        </p>
+                        <p class="text-gray-700 leading-relaxed">\                            同时，还负责全局的音效及音效配置，挑选契合游戏氛围的背景音乐，并为不同的游戏动作（如射击、敌人受击、场景互动等）匹配相应的音效，营造出沉浸式的游戏音频环境。最终，独立搭建出一款完成度较高、兼具可玩性与视听体验的游戏。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 校园经历 -->
+    <section id="campus" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(2rem,4vw,3rem)] font-display font-bold text-primary mb-4">校园经历</h2>
+                <div class="w-24 h-1 bg-accent mx-auto rounded-full"></div>
+            </div>
+            
+            <div class="max-w-4xl mx-auto">
+                <div class="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-custom">
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6">
+                        <h3 class="text-2xl font-semibold text-primary">拉取运动会赞助</h3>
+                        <span class="bg-accent/10 text-accent px-4 py-2 rounded-full text-sm font-medium mt-4 md:mt-0">市场部成员</span>
+                    </div>
+                    <div class="space-y-6">
+                        <div class="flex gap-6">
+                            <div class="bg-primary/10 p-3 rounded-full text-primary flex-shrink-0">
+                                <i class="fa fa-search"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-lg font-medium text-gray-900 mb-2">市场调研</h4>
+                                <p class="text-gray-700">\                                    负责运动会活动的赞助拉取工作。我先对学校及西安范围内的商城进行调研，筛选出潜在合作商家。
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex gap-6">
+                            <div class="bg-primary/10 p-3 rounded-full text-primary flex-shrink-0">
+                                <i class="fa fa-handshake-o"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-lg font-medium text-gray-900 mb-2">商务沟通</h4>
+                                <p class="text-gray-700">\                                    随后，逐一去线下与商家深入沟通，凭借对活动宣传价值的精准分析，向商家详细阐述合作能为其带来的曝光度提升、目标客户触达等宣传效果，并清晰说明活动所需要的具体类别与数量。
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex gap-6">
+                            <div class="bg-primary/10 p-3 rounded-full text-primary flex-shrink-0">
+                                <i class="fa fa-check-circle"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-lg font-medium text-gray-900 mb-2">成果达成</h4>
+                                <p class="text-gray-700">\                                    通过持续的沟通，最终成功为活动拉取到价值千余元的活动资金以及丰富的奖品，有力保障了中秋节活动的顺利开展。
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 联系方式 -->
+    <section id="contact" class="py-20 bg-gradient-to-br from-primary to-primary/80 text-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(2rem,4vw,3rem)] font-display font-bold mb-4">联系方式</h2>
+                <div class="w-24 h-1 bg-accent mx-auto rounded-full"></div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 max-w-5xl mx-auto">
+                <div class="bg-white/10 backdrop-blur-md rounded-2xl p-8">
+                    <h3 class="text-2xl font-semibold mb-6">联系信息</h3>
+                    <ul class="space-y-6">
+                        <li class="flex items-center gap-4">
+                            <div class="bg-white/20 p-3 rounded-full text-white">
+                                <i class="fa fa-phone text-xl"></i>
+                            </div>
+                            <span>19559899611</span>
+                        </li>
+                        <li class="flex items-center gap-4">
+                            <div class="bg-white/20 p-3 rounded-full text-white">
+                                <i class="fa fa-envelope text-xl"></i>
+                            </div>
+                            <span>1251401244@qq.com</span>
+                        </li>
+                        <li class="flex items-center gap-4">
+                            <div class="bg-white/20 p-3 rounded-full text-white">
+                                <i class="fa fa-graduation-cap text-xl"></i>
+                            </div>
+                            <span>西安理工大学</span>
+                        </li>
+                    </ul>
+                    <div class="mt-8">
+                        <h4 class="text-lg font-medium mb-4">社交媒体</h4>
+                        <div class="flex space-x-4">
+                            <a href="#" class="bg-white/20 hover:bg-white/30 p-3 rounded-full text-white transition-custom">\                                <i class="fa fa-weixin text-xl"></i>
+                            </a>
+                            <a href="#" class="bg-white/20 hover:bg-white/30 p-3 rounded-full text-white transition-custom">\                                <i class="fa fa-github text-xl"></i>
+                            </a>
+                            <a href="#" class="bg-white/20 hover:bg-white/30 p-3 rounded-full text-white transition-custom">\                                <i class="fa fa-envelope text-xl"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white/10 backdrop-blur-md rounded-2xl p-8">
+                    <h3 class="text-2xl font-semibold mb-6">发送消息</h3>
+                    <form id="contact-form" class="space-y-6">
+                        <div>
+                            <label for="name" class="block text-sm font-medium mb-2">您的姓名</label>
+                            <input type="text" id="name" class="w-full px-4 py-3 rounded-lg bg-white/20 border border-white/30 focus:outline-none focus:ring-2 focus:ring-accent text-white placeholder-white/60" placeholder="请输入您的姓名">
+                        </div>
+                        <div>
+                            <label for="email" class="block text-sm font-medium mb-2">您的邮箱</label>
+                            <input type="email" id="email" class="w-full px-4 py-3 rounded-lg bg-white/20 border border-white/30 focus:outline-none focus:ring-2 focus:ring-accent text-white placeholder-white/60" placeholder="请输入您的邮箱">
+                        </div>
+                        <div>
+                            <label for="message" class="block text-sm font-medium mb-2">您的消息</label>
+                            <textarea id="message" rows="5" class="w-full px-4 py-3 rounded-lg bg-white/20 border border-white/30 focus:outline-none focus:ring-2 focus:ring-accent text-white placeholder-white/60" placeholder="请输入您想对我说的话..."></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-accent hover:bg-accent/90 text-white font-medium py-3 px-6 rounded-lg shadow-lg hover:shadow-xl transition-custom">\                            发送消息
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 支持作者 -->
+    <section id="support" class="py-20 bg-gradient-to-br from-primary/5 to-primary/10">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(2rem,4vw,3rem)] font-display font-bold text-primary mb-4">支持作者</h2>
+                <div class="w-24 h-1 bg-accent mx-auto rounded-full mb-6"></div>
+                <p class="text-gray-600 max-w-2xl mx-auto">不给我转账直接死全家</p>
+            </div>
+            
+            <div class="max-w-md mx-auto bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-custom">
+                <div class="text-center">
+                    <div class="mb-6 text-accent">
+                        <i class="fa fa-coffee text-5xl animate-bounce"></i>
+                    </div>
+                    <h3 class="text-2xl font-semibold text-primary mb-8">奶茶赞助计划</h3>
+                    
+                    <div class="mb-8">
+                        <img src="微信图片_20251015034432_30_71.jpg" alt="微信支付" class="max-w-full h-auto rounded-lg shadow-md mx-auto">
+                    </div>
+                    
+                    <div class="space-y-4 text-gray-700">
+                        <p class="text-lg"><i class="fa fa-smile-o text-accent mr-2"></i> 1元 = 亲妈复活</p>
+                        <p class="text-lg"><i class="fa fa-star text-accent mr-2"></i> 5元 = 双亲复活</p>
+                        <p class="text-lg"><i class="fa fa-heart text-accent mr-2"></i> 10元 = 全家复活</p>
+                        <p class="text-lg"><i class="fa fa-rocket text-accent mr-2"></i> 20元+ = 祖宗十八代都复活了</p>
+                    </div>
+                    
+                    <div class="mt-8 text-lg font-medium text-primary italic">
+                        <p>不好意思</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="bg-dark text-white py-8">
+        <div class="container mx-auto px-4">
+            <div class="text-center">
+                <p class="mb-4">&copy; 2024 林玉宸_yu. 保留所有权利.</p>
+                <p class="text-gray-400 text-sm">使用 HTML, Tailwind CSS 和 JavaScript 构建</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // 雪花生成函数
+        function createSnow() {
+            const snowflake = document.createElement('div');
+            snowflake.classList.add('snowflake');
+            
+            // 随机大小、位置、速度
+            const size = Math.random() * 5 + 2;
+            snowflake.style.width = `${size}px`;
+            snowflake.style.height = `${size}px`;
+            snowflake.style.left = `${Math.random() * 100}vw`;
+            snowflake.style.animationDuration = `${Math.random() * 5 + 5}s`;
+            snowflake.style.animationDelay = `${Math.random() * 5}s`;
+            
+            document.body.appendChild(snowflake);
+            
+            // 动画结束后移除元素
+            setTimeout(() => {
+                snowflake.remove();
+            }, 10000);
+        }
+        
+        // 持续生成雪花
+        function startSnowfall() {
+            setInterval(createSnow, 100);
+            // 初始生成一些雪花
+            for (let i = 0; i < 50; i++) {
+                setTimeout(createSnow, i * 200);
+            }
+        }
+        
+        // 页面加载时开始下雪
+        window.addEventListener('load', startSnowfall);
+        // 导航栏滚动效果
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('bg-primary', 'shadow-lg');
+                navbar.classList.remove('bg-transparent');
+            } else {
+                navbar.classList.remove('bg-primary', 'shadow-lg');
+                navbar.classList.add('bg-transparent');
+            }
+        });
+        
+        // 移动端菜单切换
+        const menuToggle = document.getElementById('menu-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        menuToggle.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            // 切换图标
+            const icon = menuToggle.querySelector('i');
+            if (icon.classList.contains('fa-bars')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            } else {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        });
+        
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                // 关闭移动菜单（如果打开）
+                if (!mobileMenu.classList.contains('hidden')) {
+                    mobileMenu.classList.add('hidden');
+                    const icon = menuToggle.querySelector('i');
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                }
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80, // 考虑导航栏高度
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // 表单提交处理
+        const contactForm = document.getElementById('contact-form');
+        if (contactForm) {
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                const submitButton = contactForm.querySelector('button[type="submit"]');
+                const originalText = submitButton.innerHTML;
+                const name = document.getElementById('name').value;
+                const email = document.getElementById('email').value;
+                const message = document.getElementById('message').value;
+                
+                // 表单验证
+                if (!name || !email || !message) {
+                    alert('老毕不能填完吗');
+                    return;
+                }
+                
+                // 简单的邮箱格式验证
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailRegex.test(email)) {
+                    alert('草泥马填错了知道吗');
+                    return;
+                }
+                
+                submitButton.disabled = true;
+                submitButton.innerHTML = '<i class="fa fa-spinner fa-spin mr-2"></i> 发送中...';
+                
+                // 使用 EmailJS 发送邮件（需要在实际使用前配置）
+                // 注意：由于这是前端实现，为了安全，建议配置为向您的邮箱发送通知，而不是直接转发消息
+                
+                // 模拟网络请求延迟
+                setTimeout(() => {
+                    // 在实际项目中，这里应该是真正的发送逻辑
+                    // 例如使用 EmailJS 或其他后端服务
+                    console.log('表单数据:', { name, email, message });
+                    console.log('在实际项目中，这些信息应该被发送到您的邮箱');
+                    
+                    // 重置表单
+                    contactForm.reset();
+                    
+                    // 显示成功消息
+                    alert('其实只是个摆设，你可以直接联系我哈哈哈');
+                    
+                    submitButton.disabled = false;
+                    submitButton.innerHTML = originalText;
+                }, 1500);
+            });
+        }
+        
+        // 添加提示信息，说明如何让表单真正工作，包括QQ邮箱配置方法
+        window.addEventListener('load', () => {
+            // 处理背景音频播放
+            function playBackgroundMusic() {
+                const audio = document.getElementById('background-music');
+                
+                // 尝试播放音频
+                audio.play().catch(error => {
+                    console.log('无法自动播放音频，等待用户交互:', error);
+                    
+                    // 添加用户交互事件监听器来触发播放
+                    document.addEventListener('click', () => {
+                        audio.play();
+                    }, { once: true });
+                    
+                    document.addEventListener('keydown', () => {
+                        audio.play();
+                    }, { once: true });
+                    
+                    document.addEventListener('touchstart', () => {
+                        audio.play();
+                    }, { once: true });
+                });
+            }
+            
+            // 处理破镜重圆动画和内容显示
+            function handleMirrorAnimation() {
+                const mirrorAnimation = document.getElementById('mirror-animation');
+                const homeSection = document.getElementById('home');
+                const navbar = document.getElementById('navbar');
+                
+                // 为入场动画元素添加淡出类
+                mirrorAnimation.classList.add('fade-out');
+                
+                // 等待动画结束后显示主内容
+                setTimeout(() => {
+                    homeSection.classList.add('content-visible');
+                    navbar.classList.add('content-visible');
+                    
+                    // 隐藏入场动画容器
+                    mirrorAnimation.style.display = 'none';
+                }, 2500);
+            }
+            
+            // 开始播放背景音乐
+            playBackgroundMusic();
+            
+            // 开始破镜重圆动画
+            handleMirrorAnimation();
+            
+            // 5秒后显示表单配置提示
+            setTimeout(() => {
+                const contactSection = document.getElementById('contact');
+                const infoDiv = document.createElement('div');
+                infoDiv.className = 'fixed bottom-4 right-4 bg-primary text-white p-4 rounded-lg shadow-lg z-50 max-w-xs';
+                infoDiv.innerHTML = `
+                    <div class="flex items-start gap-3">
+                        <div class="bg-white/20 p-2 rounded-full flex-shrink-0">
+                            <i class="fa fa-info"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-medium mb-2">表单配置提示</h4>
+                            <p class="text-sm text-white/90">目前表单是模拟提交。要让消息发送到您的邮箱（包括QQ邮箱），请按照README.md文件中的详细说明，使用EmailJS的SMTP配置方式设置您的QQ邮箱。</p>
+                        </div>
+                    </div>
+                `;
+                document.body.appendChild(infoDiv);
+                
+                // 30秒后自动隐藏
+                setTimeout(() => {
+                    infoDiv.classList.add('opacity-0', 'transition-all', 'duration-300');
+                    setTimeout(() => infoDiv.remove(), 300);
+                }, 30000);
+            }, 5000);
+        });
+        
+        // 元素可见性动画
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-fade-in-up');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+        
+        // 为所有section添加动画
+        document.querySelectorAll('section > div > div > div, section > div > div > div > div').forEach(section => {
+            section.classList.add('opacity-0');
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>

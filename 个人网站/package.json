@@ -1,0 +1,16 @@
+{
+  "name": "personal-website",
+  "version": "1.0.0",
+  "description": "Personal website for Lin Yuchen",
+  "main": "index.html",
+  "scripts": {
+    "dev": "live-server"
+  },
+  "keywords": ["personal", "website", "portfolio"],
+  "notes": "网站表单当前是模拟提交状态。要让消息真正发送到您的邮箱，需要配置EmailJS服务。详细说明请查看README文件。",
+  "author": "Lin Yuchen",
+  "license": "MIT",
+  "devDependencies": {
+    "live-server": "^1.2.2"
+  }
+}
